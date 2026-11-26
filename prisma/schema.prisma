@@ -1,0 +1,28 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Filme {
+  id      Int    @id @default(autoincrement())
+  titulo  String @db.VarChar(150)
+  genero  String @db.VarChar(100)
+  ano     Int
+  diretor String @db.VarChar(150)
+
+  @@map("filmes")
+}
+
+model Usuario {
+  id    Int    @id @default(autoincrement())
+  nome  String @db.VarChar(100)
+  email String @unique @db.VarChar(150)
+  senha String @db.VarChar(255)
+
+  @@map("usuarios")
+}

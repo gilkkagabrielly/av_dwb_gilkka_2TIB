@@ -1,35 +1,38 @@
-import jwt from "jsonwebtoken";
 
-const CHAVE_SECRETA = "chave-secreta-api";
+import jwt from "jsonwebtoken";
 
 function autenticar(req, res, next) {
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
         return res.status(401).json({
-            erro: "Token não fornecido"
+            erro: "Token não fornecido."
         });
     }
 
     const partes = authHeader.split(" ");
 
-    const token = partes[1];
-
-    if (!token) {
+    if (partes.length !== 2 || partes[0] !== "Bearer") {
         return res.status(401).json({
-            erro: "Token não fornecido"
+            erro: "Formato do token inválido."
         });
     }
 
+    const token = partes[1];
+
     try {
-        const usuario = jwt.verify(token, CHAVE_SECRETA);
+        const usuario = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
 
         req.usuario = usuario;
 
         next();
+
     } catch (erro) {
         return res.status(401).json({
-            erro: "Token inválido ou expirado"
+            erro: "Token inválido ou expirado."
         });
     }
 }
