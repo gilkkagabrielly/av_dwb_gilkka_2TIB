@@ -1,0 +1,373 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    background-color: #0d0d0d;
+    font-synthesis: none;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+p {
+    color: #b3b3b3;
+    line-height: 1.6;
+}
+
+a {
+    color: #ff4545;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    background-color: #e50914;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #b80710;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    background-color: #252525;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 3px #e5091420;
+}
+
+input::placeholder {
+    color: #888888;
+}
+
+label {
+    display: block;
+    color: #dddddd;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* LOGIN E CADASTRO */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: radial-gradient(
+        ellipse at top,
+        #421016 0%,
+        #141414 45%,
+        #080808 100%
+    );
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background-color: #171717;
+    border: 1px solid #303030;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #00000080;
+}
+
+.auth-card h1 {
+    color: #e50914;
+    font-size: 42px;
+    letter-spacing: -2px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.auth-card form button {
+    margin-top: 12px;
+}
+
+.auth-card form + p {
+    margin-top: 25px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+/* MENSAGENS */
+
+.mensagem-erro {
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid #8c2630;
+    border-radius: 8px;
+    background-color: #381418;
+    color: #ffaaaa;
+}
+
+.mensagem-sucesso {
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid #277447;
+    border-radius: 8px;
+    background-color: #123322;
+    color: #9ce5b6;
+}
+
+/* BARRA DE NAVEGAÇÃO */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6%;
+    background-color: #111111;
+    border-bottom: 1px solid #303030;
+}
+
+.navbar h1 {
+    color: #e50914;
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.btn-sair {
+    background-color: transparent;
+    border: 1px solid #e50914;
+}
+
+.btn-sair:hover {
+    background-color: #e50914;
+}
+
+/* PÁGINA PRINCIPAL */
+
+.conteudo {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 35px 30px;
+}
+
+.apresentacao {
+    padding: 45px 35px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    background: linear-gradient(
+        120deg,
+        #590810,
+        #251014,
+        #171717
+    );
+}
+
+.apresentacao h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.apresentacao p {
+    font-size: 16px;
+}
+
+/* FORMULÁRIO DE FILMES */
+
+.formulario-filme {
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid #303030;
+    border-radius: 16px;
+    background-color: #191919;
+}
+
+.formulario-filme h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.formulario-filme form {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.formulario-filme form button {
+    grid-column: 1 / -1;
+}
+
+.btn-cancelar {
+    background-color: #444444;
+}
+
+.btn-cancelar:hover {
+    background-color: #555555;
+}
+
+/* CATÁLOGO */
+
+.catalogo h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.campo-pesquisa {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    max-width: 450px;
+}
+
+.grid-filmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.card-filme {
+    overflow: hidden;
+    border: 1px solid #303030;
+    border-radius: 14px;
+    background-color: #191919;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card-filme:hover {
+    transform: translateY(-5px);
+    border-color: #e50914;
+}
+
+.capa-filme {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: linear-gradient(
+        135deg,
+        #4a1018,
+        #1a1a1a
+    );
+}
+
+.info-filme {
+    padding: 20px;
+}
+
+.info-filme h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.info-filme p {
+    font-size: 14px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.acoes-filme {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.acoes-filme button {
+    flex: 1;
+    padding: 10px;
+}
+
+.btn-editar {
+    background-color: #333333;
+}
+
+.btn-editar:hover {
+    background-color: #505050;
+}
+
+.btn-excluir {
+    background-color: #b91c24;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+
+    .navbar {
+        padding: 16px 20px;
+    }
+
+    .conteudo {
+        padding: 20px 15px;
+    }
+
+    .apresentacao {
+        padding: 30px 20px;
+    }
+
+    .apresentacao h2 {
+        font-size: 26px;
+    }
+
+    .formulario-filme {
+        padding: 20px;
+    }
+
+    .formulario-filme form {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-filmes {
+        grid-template-columns: 1fr;
+    }
+}

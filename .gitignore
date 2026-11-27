@@ -1,4 +1,23 @@
+# Dependências
 node_modules/
-.env
 
-/generated/prisma
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos gerados pelo Prisma
+backend/generated/
+
+# Arquivos de compilação
+dist/
+
+# Arquivos enviados por usuários
+backend/uploads/
+
+# Logs
+*.log
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db
